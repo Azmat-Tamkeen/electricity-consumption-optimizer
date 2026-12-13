@@ -153,7 +153,7 @@ electricity-consumption-optimizer/
 
 The application is deployed on **Render** using Docker.
 
-- **Live Application:** [Open Smart Electricity Optimizer](YOUR_RENDER_LINK)
+- **Live Application:** [Open Smart Electricity Optimizer](https://electricity-consumption-optimizer-fzb0.onrender.com)
 - **Source Code:** [GitHub Repository](https://github.com/Azmat-Tamkeen/electricity-consumption-optimizer)
 - **Deployment Platform:** Render
 
