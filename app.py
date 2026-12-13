@@ -98,25 +98,37 @@ def init_db():
 init_db()
 
 # ---------------- Email Alert ----------------
+
 def send_alert_email(to_email, amount, budget=None):
     try:
+        email_user = os.environ.get("MAIL_USERNAME")
+        email_password = os.environ.get("MAIL_APP_PASSWORD")
+
+        if not email_user or not email_password:
+            print("Email credentials are not configured.")
+            return
+
         msg = EmailMessage()
+
         if budget and budget > 0:
             content = f"⚠️ Alert! Your electricity bill (₹{amount:.2f}) has exceeded your monthly budget of ₹{budget:.2f}."
         else:
             content = f"⚠️ Alert! Your electricity bill is high: ₹{amount:.2f}"
-            
+
         msg.set_content(content)
         msg['Subject'] = "Electricity Bill Alert"
-        msg['From'] = "azmatchand9581@gmail.com"  
+        msg['From'] = email_user
         msg['To'] = to_email
 
         with smtplib.SMTP_SSL('smtp.gmail.com', 465) as smtp:
-            smtp.login("azmatchand9581@gmail.com", "wqjgmudiojmtlwhr")  # App password
+            smtp.login(email_user, email_password)
             smtp.send_message(msg)
-        print(f"Alert email sent to {to_email}!")
+
+        print("Alert email sent!")
+
     except Exception as e:
         print("Email sending failed:", e)
+
 
 # ---------------- Login ----------------
 @app.route("/", methods=["GET", "POST"])
